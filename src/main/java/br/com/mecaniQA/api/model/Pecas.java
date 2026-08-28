@@ -13,12 +13,12 @@ public class Pecas{
     private double precoVenda;
     private Double tamanho;
     private String cor;
-    private LocalDateTime dataCadastro;
+    private LocalDateTime dataCadastro; //Mudar o tipo esse tem que por o tempo tambem
     private LocalDateTime dataAtualizacao;
     private CategoriaPeca categoriaPeca;
     private static long contador =1;
 
-    public Pecas(String nome,String fornecedorMarca,Integer quantidadeEstoque,String codigoDeBarras,double precoCusto,double precoVenda,LocalDateTime dataCadastro, LocalDateTime dataAtualizacao,CategoriaPeca categoriaPeca ) {
+    public Pecas(String nome,String fornecedorMarca,Integer quantidadeEstoque,String codigoDeBarras,double precoCusto,double precoVenda,CategoriaPeca categoriaPeca ) {
         this.codigoUnico=contador++;
         this.nome=nome;
         this.fornecedorMarca=fornecedorMarca;
@@ -26,8 +26,7 @@ public class Pecas{
         this.codigoDeBarras=codigoDeBarras;
         this.precoCusto=precoCusto;
         this.precoVenda=precoVenda;
-        this.dataCadastro=dataCadastro;
-        this.dataAtualizacao=dataAtualizacao;
+        this.dataCadastro=LocalDateTime.now();
         this.categoriaPeca=categoriaPeca;
         this.cor=null;
         this.tamanho=null;
