@@ -1,18 +1,10 @@
-```java
-        package br.com.mecaniQA.api.model;
+package br.com.mecaniQA.api.model;
 
 import br.com.mecaniQA.api.Enums.StatusOrdemServico;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Entidade que representa uma Ordem de Serviço (OS) na MecâniQA.
- * Uma OS é a formalização do atendimento e serviço prestado ao cliente.
- *
- * Implementa o Padrão Builder para permitir construção flexível e segura
- * de instâncias complexas com múltiplos atributos e validações.
- */
 public class OrdemServico {
     private long numeroOS;
     private Cliente cliente;
@@ -28,10 +20,7 @@ public class OrdemServico {
     private LocalDateTime dataFinalizacao;
     private static long contador = 1;
 
-    /**
-     * Construtor privado - não deve ser instanciado diretamente.
-     * A criação da OS deve ser feita através do Builder.
-     */
+
     private OrdemServico(Builder builder) {
         this.numeroOS = contador++;
         this.cliente = builder.cliente;
@@ -45,18 +34,12 @@ public class OrdemServico {
         this.dataCriacao = LocalDateTime.now();
     }
 
-    /**
-     * Método de entrada do Builder.
-     * Permite criar uma instância do Builder através de:
-     * OrdemServico.builder()
-     */
+
     public static Builder builder() {
         return new Builder();
     }
 
-    /**
-     * Classe Builder para construção segura e intuitiva de OrdemServico.
-     */
+
     public static class Builder {
         private Cliente cliente;
         private Veiculo veiculo;
@@ -67,9 +50,7 @@ public class OrdemServico {
         private String observacoes;
         private double valorTotal;
 
-        /**
-         * Define o cliente da ordem de serviço (obrigatório).
-         */
+
         public Builder comCliente(Cliente cliente) {
             if (cliente == null) {
                 throw new IllegalArgumentException("Cliente não pode ser nulo");
@@ -78,9 +59,7 @@ public class OrdemServico {
             return this;
         }
 
-        /**
-         * Define o veículo da ordem de serviço (obrigatório).
-         */
+
         public Builder comVeiculo(Veiculo veiculo) {
             if (veiculo == null) {
                 throw new IllegalArgumentException("Veículo não pode ser nulo");
@@ -89,9 +68,7 @@ public class OrdemServico {
             return this;
         }
 
-        /**
-         * Define a descrição do problema (obrigatório).
-         */
+
         public Builder comDescricaoProblema(String descricaoProblema) {
             if (descricaoProblema == null || descricaoProblema.trim().isEmpty()) {
                 throw new IllegalArgumentException("Descrição do problema não pode ser vazia");
@@ -100,9 +77,7 @@ public class OrdemServico {
             return this;
         }
 
-        /**
-         * Define o status inicial da OS (obrigatório).
-         */
+
         public Builder comStatus(StatusOrdemServico status) {
             if (status == null) {
                 throw new IllegalArgumentException("Status não pode ser nulo");
@@ -111,9 +86,7 @@ public class OrdemServico {
             return this;
         }
 
-        /**
-         * Adiciona um serviço à ordem de serviço.
-         */
+
         public Builder adicionarServico(Servicos servico) {
             if (servico == null) {
                 throw new IllegalArgumentException("Serviço não pode ser nulo");
@@ -127,9 +100,7 @@ public class OrdemServico {
             return this;
         }
 
-        /**
-         * Adiciona múltiplos serviços à ordem de serviço.
-         */
+
         public Builder adicionarServicos(List<Servicos> servicos) {
             if (servicos != null && !servicos.isEmpty()) {
                 if (this.servicos == null) {
@@ -142,9 +113,7 @@ public class OrdemServico {
             return this;
         }
 
-        /**
-         * Adiciona um pedido de peças à ordem de serviço.
-         */
+
         public Builder adicionarPedidoPecas(PedidoPecas pedido) {
             if (pedido == null) {
                 throw new IllegalArgumentException("Pedido de peças não pode ser nulo");
@@ -158,9 +127,6 @@ public class OrdemServico {
             return this;
         }
 
-        /**
-         * Adiciona múltiplos pedidos de peças à ordem de serviço.
-         */
         public Builder adicionarPedidosPecas(List<PedidoPecas> pedidos) {
             if (pedidos != null && !pedidos.isEmpty()) {
                 if (this.pedidosPecas == null) {
@@ -173,17 +139,13 @@ public class OrdemServico {
             return this;
         }
 
-        /**
-         * Define observações adicionais (opcional).
-         */
+
         public Builder comObservacoes(String observacoes) {
             this.observacoes = observacoes;
             return this;
         }
 
-        /**
-         * Define o valor total da OS (opcional - pode ser calculado depois).
-         */
+
         public Builder comValorTotal(double valorTotal) {
             if (valorTotal < 0) {
                 throw new IllegalArgumentException("Valor total não pode ser negativo");
@@ -193,17 +155,13 @@ public class OrdemServico {
             return this;
         }
 
-        /**
-         * Constrói a instância de OrdemServico com validações.
-         */
+
         public OrdemServico build() {
             validarCamposObrigatorios();
             return new OrdemServico(this);
         }
 
-        /**
-         * Valida se todos os campos obrigatórios foram preenchidos.
-         */
+
         private void validarCamposObrigatorios() {
             if (cliente == null) {
                 throw new IllegalArgumentException("Cliente é obrigatório");
@@ -223,7 +181,6 @@ public class OrdemServico {
         }
     }
 
-    // ==================== GETTERS E SETTERS ====================
 
     public long getNumeroOS() {
         return numeroOS;
@@ -315,9 +272,7 @@ public class OrdemServico {
         this.dataFinalizacao = dataFinalizacao;
     }
 
-    /**
-     * Adiciona um serviço à ordem de serviço.
-     */
+
     public void adicionarServico(Servicos servico) {
         if (servico != null) {
             this.servicos.add(servico);
@@ -325,9 +280,7 @@ public class OrdemServico {
         }
     }
 
-    /**
-     * Adiciona um pedido de peças à ordem de serviço.
-     */
+
     public void adicionarPedidoPecas(PedidoPecas pedido) {
         if (pedido != null) {
             this.pedidosPecas.add(pedido);
@@ -335,9 +288,7 @@ public class OrdemServico {
         }
     }
 
-    /**
-     * Calcula o valor total com base nos serviços e pedidos.
-     */
+
     public double calcularValorTotal() {
         double total = 0;
 
@@ -353,9 +304,7 @@ public class OrdemServico {
         return total;
     }
 
-    /**
-     * Marca a OS como finalizada.
-     */
+
     public void finalizar() {
         if (this.status == StatusOrdemServico.EXECUTADO) {
             this.dataFinalizacao = LocalDateTime.now();

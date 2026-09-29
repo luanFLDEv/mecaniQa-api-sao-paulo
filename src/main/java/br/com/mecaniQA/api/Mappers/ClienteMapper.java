@@ -1,6 +1,6 @@
-package br.com.mecaniQA.api.mapper;
+package br.com.mecaniQA.api.Mappers;
 
-import br.com.mecaniQA.api.dto.ClienteDTO;
+import br.com.mecaniQA.api.Dto.ClienteDTO;
 import br.com.mecaniQA.api.model.Cliente;
 
 

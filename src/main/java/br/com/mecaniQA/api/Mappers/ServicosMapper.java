@@ -1,6 +1,6 @@
-package br.com.mecaniQA.api.mapper;
+package br.com.mecaniQA.api.Mappers;
 
-import br.com.mecaniQA.api.dto.ServicosDTO;
+import br.com.mecaniQA.api.Dto.ServicosDTO;
 import br.com.mecaniQA.api.model.Servicos;
 
 
@@ -13,10 +13,10 @@ public class ServicosMapper {
 
         ServicosDTO dto = new ServicosDTO();
         dto.setCodUnico(servico.getCodUnico());
-        dto.setDescricao(servico.getDescricao());
+        dto.setDescricao(servico.getNomeServico());
         dto.setCustoTabelado(servico.getCustoTabelado());
         dto.setTempoEstimadoMinutos(servico.getTempoEstimadoMinutos());
-        dto.setDataCadastro(servico.getDataCadastro());
+        dto.setDataCadastro(servico.getDataCriacao());
         dto.setDataAtualizacao(servico.getDataAtualizacao());
 
         return dto;
@@ -30,8 +30,8 @@ public class ServicosMapper {
 
         Servicos servico = new Servicos(
                 dto.getDescricao(),
-                dto.getCustoTabelado(),
-                dto.getTempoEstimadoMinutos()
+                dto.getTempoEstimadoMinutos(),
+                dto.getCustoTabelado()
         );
 
         return servico;

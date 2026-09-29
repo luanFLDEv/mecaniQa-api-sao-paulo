@@ -2,15 +2,7 @@ package br.com.mecaniQA.api.model;
 
 import java.time.LocalDateTime;
 
-/**
- * Entidade Associativa que relaciona uma Peça a um Pedido de Peças.
- * Permite que múltiplas peças diferentes sejam adicionadas a um mesmo pedido,
- * cada uma com sua quantidade e preço específico.
- *
- * Esta é uma típica entidade de relacionamento many-to-many entre:
- * - PedidoPecas (1 pedido pode ter muitos itens)
- * - Pecas (1 peça pode estar em muitos pedidos)
- */
+
 public class ItemPedido {
     private long idItem;
     private PedidoPecas pedidoPecas;
@@ -22,9 +14,7 @@ public class ItemPedido {
     private LocalDateTime dataCriacao;
     private static long contador = 1;
 
-    /**
-     * Construtor completo do ItemPedido
-     */
+
     public ItemPedido(PedidoPecas pedidoPecas, Pecas peca, int quantidade, double precoUnitario) {
         if (pedidoPecas == null) {
             throw new IllegalArgumentException("Pedido de peças não pode ser nulo");
@@ -48,26 +38,19 @@ public class ItemPedido {
         this.dataCriacao = LocalDateTime.now();
     }
 
-    /**
-     * Construtor vazio (para uso em frameworks)
-     */
+
     public ItemPedido() {
         this.idItem = contador++;
         this.dataCriacao = LocalDateTime.now();
     }
 
-    // ==================== MÉTODOS DE NEGÓCIO ====================
 
-    /**
-     * Calcula o subtotal do item (quantidade × preço unitário)
-     */
+
     private double calcularSubtotal() {
         return this.quantidade * this.precoUnitario;
     }
 
-    /**
-     * Atualiza a quantidade e recalcula o subtotal
-     */
+
     public void atualizarQuantidade(int novaQuantidade) {
         if (novaQuantidade <= 0) {
             throw new IllegalArgumentException("Quantidade deve ser maior que zero");
@@ -76,9 +59,6 @@ public class ItemPedido {
         this.subtotal = calcularSubtotal();
     }
 
-    /**
-     * Atualiza o preço unitário e recalcula o subtotal
-     */
     public void atualizarPrecoUnitario(double novoPreco) {
         if (novoPreco < 0) {
             throw new IllegalArgumentException("Preço não pode ser negativo");
@@ -87,15 +67,12 @@ public class ItemPedido {
         this.subtotal = calcularSubtotal();
     }
 
-    /**
-     * Atualiza tanto quantidade quanto preço
-     */
+
     public void atualizar(int novaQuantidade, double novoPreco) {
         atualizarQuantidade(novaQuantidade);
         atualizarPrecoUnitario(novoPreco);
     }
 
-    // ==================== GETTERS E SETTERS ====================
 
     public long getIdItem() {
         return idItem;

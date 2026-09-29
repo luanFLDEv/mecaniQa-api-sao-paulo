@@ -4,10 +4,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Entidade que representa um Veículo na MecâniQA.
- * Um veículo pertence a um cliente e pode ter múltiplas ordens de serviço.
- */
+
 public class Veiculo {
     private long idVeiculo;
     private Cliente cliente;
@@ -24,9 +21,7 @@ public class Veiculo {
     private LocalDateTime dataAtualizacao;
     private static long contador = 1;
 
-    /**
-     * Construtor completo do Veículo
-     */
+
     public Veiculo(Cliente cliente, String placa, String marcaModelo, int ano) {
         if (cliente == null) {
             throw new IllegalArgumentException("Cliente não pode ser nulo");
@@ -50,20 +45,16 @@ public class Veiculo {
         this.dataCadastro = LocalDateTime.now();
     }
 
-    /**
-     * Construtor vazio (para uso em frameworks)
-     */
+
     public Veiculo() {
         this.idVeiculo = contador++;
         this.ordensServico = new ArrayList<>();
         this.dataCadastro = LocalDateTime.now();
     }
 
-    // ==================== MÉTODOS DE NEGÓCIO ====================
 
-    /**
-     * Adiciona uma ordem de serviço ao veículo
-     */
+
+
     public void adicionarOrdenServico(OrdemServico ordemServico) {
         if (ordemServico != null) {
             this.ordensServico.add(ordemServico);
@@ -71,25 +62,19 @@ public class Veiculo {
         }
     }
 
-    /**
-     * Remove uma ordem de serviço do veículo
-     */
+
     public void removerOrdenServico(OrdemServico ordemServico) {
         if (ordemServico != null && this.ordensServico.remove(ordemServico)) {
             this.dataAtualizacao = LocalDateTime.now();
         }
     }
 
-    /**
-     * Retorna a quantidade de ordens de serviço do veículo
-     */
+
     public int getQuantidadeOrdensServico() {
         return this.ordensServico.size();
     }
 
-    /**
-     * Atualiza a quilometragem do veículo
-     */
+
     public void atualizarQuilometragem(double novaQuilometragem) {
         if (novaQuilometragem < 0) {
             throw new IllegalArgumentException("Quilometragem não pode ser negativa");
@@ -101,7 +86,6 @@ public class Veiculo {
         this.dataAtualizacao = LocalDateTime.now();
     }
 
-    // ==================== GETTERS E SETTERS ====================
 
     public long getIdVeiculo() {
         return idVeiculo;

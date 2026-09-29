@@ -5,11 +5,6 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Entidade que representa um Pedido de Peças na MecâniQA.
- * Um pedido de peças agrupa múltiplas peças que serão fornecidas
- * em conjunto, com um status compartilhado de orçamento/pagamento/entrega.
- */
 public class PedidoPecas {
     private long numeroPedido;
     private OrdemServico ordemServico;
@@ -24,9 +19,6 @@ public class PedidoPecas {
     private LocalDateTime dataEntrega;
     private static long contador = 1;
 
-    /**
-     * Construtor da classe PedidoPecas
-     */
     public PedidoPecas(OrdemServico ordemServico, StatusPedidoPecas status) {
         this.numeroPedido = contador++;
         this.ordemServico = ordemServico;
@@ -37,9 +29,6 @@ public class PedidoPecas {
         this.dataCriacao = LocalDateTime.now();
     }
 
-    /**
-     * Construtor vazio (para uso em frameworks)
-     */
     public PedidoPecas() {
         this.numeroPedido = contador++;
         this.itens = new ArrayList<>();
@@ -48,11 +37,8 @@ public class PedidoPecas {
         this.dataCriacao = LocalDateTime.now();
     }
 
-    // ==================== MÉTODOS DE NEGÓCIO ====================
 
-    /**
-     * Adiciona um item (peça) ao pedido
-     */
+
     public void adicionarItem(ItemPedido item) {
         if (item != null) {
             this.itens.add(item);
@@ -61,9 +47,7 @@ public class PedidoPecas {
         }
     }
 
-    /**
-     * Remove um item do pedido
-     */
+
     public void removerItem(ItemPedido item) {
         if (item != null && this.itens.remove(item)) {
             recalcularValorTotal();
@@ -71,9 +55,7 @@ public class PedidoPecas {
         }
     }
 
-    /**
-     * Recalcula o valor total do pedido baseado nos itens
-     */
+
     public void recalcularValorTotal() {
         this.valorTotal = 0;
         for (ItemPedido item : this.itens) {
@@ -81,9 +63,7 @@ public class PedidoPecas {
         }
     }
 
-    /**
-     * Registra um pagamento para o pedido
-     */
+
     public void registrarPagamento(double valor) {
         if (valor < 0) {
             throw new IllegalArgumentException("Valor de pagamento não pode ser negativo");
@@ -97,37 +77,27 @@ public class PedidoPecas {
         }
     }
 
-    /**
-     * Marca o pedido como entregue
-     */
+
     public void marcarEntregue() {
         this.status = StatusPedidoPecas.ENTREGUE;
         this.dataEntrega = LocalDateTime.now();
         this.dataAtualizacao = LocalDateTime.now();
     }
 
-    /**
-     * Verifica se o pedido está totalmente pago
-     */
+
     public boolean estaTotalmentePago() {
         return this.valorPago >= this.valorTotal;
     }
 
-    /**
-     * Retorna o valor ainda a pagar
-     */
+
     public double getValorPendente() {
         return this.valorTotal - this.valorPago;
     }
 
-    /**
-     * Retorna a quantidade de itens no pedido
-     */
     public int getQuantidadeItens() {
         return this.itens.size();
     }
 
-    // ==================== GETTERS E SETTERS ====================
 
     public long getNumeroPedido() {
         return numeroPedido;

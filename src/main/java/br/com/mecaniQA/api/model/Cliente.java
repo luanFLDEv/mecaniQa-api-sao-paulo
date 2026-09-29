@@ -4,11 +4,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Entidade que representa um Cliente da MecâniQA.
- * Um cliente é a pessoa ou empresa que solicita serviços de manutenção
- * e reparação de veículos.
- */
+
 public class Cliente {
     private long idCliente;
     private String nome;
@@ -25,9 +21,7 @@ public class Cliente {
     private LocalDateTime dataAtualizacao;
     private static long contador = 1;
 
-    /**
-     * Construtor completo do Cliente
-     */
+
     public Cliente(String nome, String cpfCnpj, String email, String telefone) {
         if (nome == null || nome.trim().isEmpty()) {
             throw new IllegalArgumentException("Nome do cliente não pode ser vazio");
@@ -46,9 +40,7 @@ public class Cliente {
         this.dataCadastro = LocalDateTime.now();
     }
 
-    /**
-     * Construtor vazio (para uso em frameworks)
-     */
+
     public Cliente() {
         this.idCliente = contador++;
         this.veiculos = new ArrayList<>();
@@ -56,11 +48,8 @@ public class Cliente {
         this.dataCadastro = LocalDateTime.now();
     }
 
-    // ==================== MÉTODOS DE NEGÓCIO ====================
 
-    /**
-     * Adiciona um veículo ao cliente
-     */
+
     public void adicionarVeiculo(Veiculo veiculo) {
         if (veiculo != null) {
             this.veiculos.add(veiculo);
@@ -68,18 +57,14 @@ public class Cliente {
         }
     }
 
-    /**
-     * Remove um veículo do cliente
-     */
+
     public void removerVeiculo(Veiculo veiculo) {
         if (veiculo != null && this.veiculos.remove(veiculo)) {
             this.dataAtualizacao = LocalDateTime.now();
         }
     }
 
-    /**
-     * Adiciona uma ordem de serviço ao cliente
-     */
+
     public void adicionarOrdenServico(OrdemServico ordemServico) {
         if (ordemServico != null) {
             this.ordensServico.add(ordemServico);
@@ -87,21 +72,16 @@ public class Cliente {
         }
     }
 
-    /**
-     * Retorna a quantidade de veículos do cliente
-     */
+
     public int getQuantidadeVeiculos() {
         return this.veiculos.size();
     }
 
-    /**
-     * Retorna a quantidade de ordens de serviço do cliente
-     */
+
     public int getQuantidadeOrdensServico() {
         return this.ordensServico.size();
     }
 
-    // ==================== GETTERS E SETTERS ====================
 
     public long getIdCliente() {
         return idCliente;

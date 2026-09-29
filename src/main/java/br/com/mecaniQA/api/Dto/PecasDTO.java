@@ -1,4 +1,4 @@
-package br.com.mecaniQA.api.dto;
+package br.com.mecaniQA.api.Dto;
 
 import br.com.mecaniQA.api.Enums.CategoriaPeca;
 import java.time.LocalDateTime;
@@ -18,7 +18,6 @@ public class PecasDTO {
     private LocalDateTime dataCadastro;
     private LocalDateTime dataAtualizacao;
 
-    // Construtores
     public PecasDTO() {
     }
 
@@ -33,7 +32,6 @@ public class PecasDTO {
         this.categoriaPeca = categoriaPeca;
     }
 
-    // Getters e Setters
     public long getCodigoUnico() {
         return codigoUnico;
     }

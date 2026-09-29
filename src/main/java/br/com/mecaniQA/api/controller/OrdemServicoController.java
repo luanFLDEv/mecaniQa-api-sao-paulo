@@ -3,10 +3,10 @@ package br.com.mecaniQA.api.controller;
 import br.com.mecaniQA.api.Repository.OrdemServicoRepository;
 import br.com.mecaniQA.api.Repository.ClienteRepository;
 import br.com.mecaniQA.api.Repository.VeiculoRepository;
-import br.com.mecaniQA.api.dto.OrdemServicoDTO;
-import br.com.mecaniQA.api.dto.StatusChangeDTO;
+import br.com.mecaniQA.api.Dto.OrdemServicoDTO;
+import br.com.mecaniQA.api.Dto.StatusChangeDTO;
 import br.com.mecaniQA.api.Enums.StatusOrdemServico;
-import br.com.mecaniQA.api.mapper.OrdemServicoMapper;
+import br.com.mecaniQA.api.Mappers.OrdemServicoMapper;
 import br.com.mecaniQA.api.model.OrdemServico;
 import br.com.mecaniQA.api.model.Cliente;
 import br.com.mecaniQA.api.model.Veiculo;
@@ -28,7 +28,6 @@ public class OrdemServicoController {
     @PostMapping
     public ResponseEntity<OrdemServicoDTO> criarOrdenServico(@RequestBody OrdemServicoDTO dto) {
         try {
-            // Validar dados obrigatórios
             if (dto.getIdCliente() == 0 || dto.getIdVeiculo() == 0) {
                 return ResponseEntity.badRequest().build();
             }
@@ -41,7 +40,6 @@ public class OrdemServicoController {
                 dto.setStatus(StatusOrdemServico.ABERTO);
             }
 
-            // Buscar cliente e veículo
             Cliente cliente = clienteRepository.buscarPorId(dto.getIdCliente());
             Veiculo veiculo = veiculoRepository.buscarPorId(dto.getIdVeiculo());
 
@@ -49,17 +47,13 @@ public class OrdemServicoController {
                 return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
             }
 
-            // Converter DTO para Entity usando o Mapper
             OrdemServico ordemServico = OrdemServicoMapper.toEntity(dto);
 
-            // Salvar no repositório
             OrdemServico ordemCriada = ordemServicoRepository.cadastrar(ordemServico);
 
-            // Adicionar a OS ao cliente e veículo
             cliente.adicionarOrdenServico(ordemCriada);
             veiculo.adicionarOrdenServico(ordemCriada);
 
-            // Converter para DTO e retornar
             OrdemServicoDTO dtoRetorno = OrdemServicoMapper.toDTO(ordemCriada);
 
             return ResponseEntity.status(HttpStatus.CREATED).body(dtoRetorno);
@@ -76,25 +70,21 @@ public class OrdemServicoController {
             @PathVariable long numeroOS,
             @RequestBody StatusChangeDTO statusChangeDTO) {
         try {
-            // Validar input
             if (statusChangeDTO.getNovoStatus() == null) {
                 return ResponseEntity.badRequest().build();
             }
 
-            // Buscar ordem de serviço
             OrdemServico ordemServico = ordemServicoRepository.buscarPorNumero(numeroOS);
             if (ordemServico == null) {
                 return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
             }
 
-            // Atualizar status
             OrdemServico ordemAtualizada = ordemServicoRepository.atualizarStatus(numeroOS, statusChangeDTO.getNovoStatus());
 
             if (ordemAtualizada == null) {
                 return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
             }
 
-            // Converter para DTO e retornar
             OrdemServicoDTO dtoRetorno = OrdemServicoMapper.toDTO(ordemAtualizada);
 
             return ResponseEntity.ok(dtoRetorno);
@@ -134,14 +124,10 @@ public class OrdemServicoController {
         }
     }
 
-    /**
-     * Listar Ordens de Serviço por status
-     * GET /api/ordensServico/status/{status}
-     */
     @GetMapping("/status/{status}")
     public ResponseEntity<List<OrdemServicoDTO>> listarPorStatus(@PathVariable StatusOrdemServico status) {
         try {
-            List<OrdemServico> ordens = ordemServicoRepository.listarPorStatus(status);
+            List<OrdemServico> ordens = ordemServicoRepository.buscarPorStatus(status);
             List<OrdemServicoDTO> dtos = ordens.stream()
                     .map(OrdemServicoMapper::toDTO)
                     .collect(Collectors.toList());

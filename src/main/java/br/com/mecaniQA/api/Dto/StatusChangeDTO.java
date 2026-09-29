@@ -1,4 +1,4 @@
-package br.com.mecaniQA.api.dto;
+package br.com.mecaniQA.api.Dto;
 
 import br.com.mecaniQA.api.Enums.StatusOrdemServico;
 
@@ -6,7 +6,6 @@ import br.com.mecaniQA.api.Enums.StatusOrdemServico;
 public class StatusChangeDTO {
     private StatusOrdemServico novoStatus;
 
-    // Construtores
     public StatusChangeDTO() {
     }
 
@@ -14,7 +13,6 @@ public class StatusChangeDTO {
         this.novoStatus = novoStatus;
     }
 
-    // Getters e Setters
     public StatusOrdemServico getNovoStatus() {
         return novoStatus;
     }

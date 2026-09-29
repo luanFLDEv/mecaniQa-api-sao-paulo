@@ -1,4 +1,4 @@
-package br.com.mecaniQA.api.dto;
+package br.com.mecaniQA.api.Dto;
 
 import br.com.mecaniQA.api.Enums.StatusOrdemServico;
 import java.time.LocalDateTime;
@@ -18,7 +18,6 @@ public class OrdemServicoDTO {
     private LocalDateTime dataAtualizacao;
     private LocalDateTime dataFinalizacao;
 
-    // Construtores
     public OrdemServicoDTO() {
     }
 
@@ -31,7 +30,6 @@ public class OrdemServicoDTO {
         this.descricaoProblema = descricaoProblema;
     }
 
-    // Getters e Setters
     public long getNumeroOS() {
         return numeroOS;
     }

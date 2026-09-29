@@ -1,4 +1,4 @@
-package br.com.mecaniQA.api.dto;
+package br.com.mecaniQA.api.Dto;
 
 import br.com.mecaniQA.api.Enums.StatusPedidoPecas;
 import java.time.LocalDateTime;
@@ -18,7 +18,6 @@ public class PedidoPecasDTO {
     private LocalDateTime dataAtualizacao;
     private LocalDateTime dataEntrega;
 
-    // Construtores
     public PedidoPecasDTO() {
     }
 
@@ -28,7 +27,6 @@ public class PedidoPecasDTO {
         this.status = status;
     }
 
-    // Getters e Setters
     public long getNumeroPedido() {
         return numeroPedido;
     }

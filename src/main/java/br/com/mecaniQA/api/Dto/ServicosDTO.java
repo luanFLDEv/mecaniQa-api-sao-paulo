@@ -1,4 +1,4 @@
-package br.com.mecaniQA.api.dto;
+package br.com.mecaniQA.api.Dto;
 
 import java.time.LocalDateTime;
 
@@ -11,7 +11,6 @@ public class ServicosDTO {
     private LocalDateTime dataCadastro;
     private LocalDateTime dataAtualizacao;
 
-    // Construtores
     public ServicosDTO() {
     }
 
@@ -21,7 +20,6 @@ public class ServicosDTO {
         this.tempoEstimadoMinutos = tempoEstimadoMinutos;
     }
 
-    // Getters e Setters
     public long getCodUnico() {
         return codUnico;
     }

@@ -1,4 +1,4 @@
-package br.com.mecaniQA.api.dto;
+package br.com.mecaniQA.api.Dto;
 
 import java.time.LocalDateTime;
 
@@ -13,7 +13,6 @@ public class ItemPedidoDTO {
     private String observacoes;
     private LocalDateTime dataCriacao;
 
-    // Construtores
     public ItemPedidoDTO() {
     }
 
@@ -25,7 +24,6 @@ public class ItemPedidoDTO {
         this.subtotal = quantidade * precoUnitario;
     }
 
-    // Getters e Setters
     public long getIdItem() {
         return idItem;
     }

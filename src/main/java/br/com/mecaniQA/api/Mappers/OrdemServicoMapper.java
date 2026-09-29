@@ -1,6 +1,6 @@
-package br.com.mecaniQA.api.mapper;
+package br.com.mecaniQA.api.Mappers;
 
-import br.com.mecaniQA.api.dto.OrdemServicoDTO;
+import br.com.mecaniQA.api.Dto.OrdemServicoDTO;
 import br.com.mecaniQA.api.model.OrdemServico;
 import br.com.mecaniQA.api.model.Cliente;
 import br.com.mecaniQA.api.model.Veiculo;
@@ -53,7 +53,7 @@ public class OrdemServicoMapper {
                 .comStatus(dto.getStatus())
                 .comObservacoes(dto.getObservacoes())
                 .comValorTotal(dto.getValorTotal())
-                .construir();
+                .build();
 
         return ordemServico;
     }

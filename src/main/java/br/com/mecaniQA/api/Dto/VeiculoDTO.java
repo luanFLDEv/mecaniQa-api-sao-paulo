@@ -1,4 +1,4 @@
-package br.com.mecaniQA.api.dto;
+package br.com.mecaniQA.api.Dto;
 
 import java.time.LocalDateTime;
 
@@ -18,7 +18,7 @@ public class VeiculoDTO {
     private LocalDateTime dataCadastro;
     private LocalDateTime dataAtualizacao;
 
-    // Construtores
+
     public VeiculoDTO() {
     }
 
@@ -29,7 +29,6 @@ public class VeiculoDTO {
         this.ano = ano;
     }
 
-    // Getters e Setters
     public long getIdVeiculo() {
         return idVeiculo;
     }

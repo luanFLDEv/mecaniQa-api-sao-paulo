@@ -4,12 +4,12 @@ import br.com.mecaniQA.api.Repository.PedidoPecasRepository;
 import br.com.mecaniQA.api.Repository.ItemPedidoRepository;
 import br.com.mecaniQA.api.Repository.OrdemServicoRepository;
 import br.com.mecaniQA.api.Repository.PecasRepository;
-import br.com.mecaniQA.api.dto.PedidoPecasDTO;
-import br.com.mecaniQA.api.dto.ItemPedidoDTO;
-import br.com.mecaniQA.api.dto.StatusPedidoChangeDTO;
+import br.com.mecaniQA.api.Dto.PedidoPecasDTO;
+import br.com.mecaniQA.api.Dto.ItemPedidoDTO;
+import br.com.mecaniQA.api.Dto.StatusPedidoChangeDTO;
 import br.com.mecaniQA.api.Enums.StatusPedidoPecas;
-import br.com.mecaniQA.api.mapper.PedidoPecasMapper;
-import br.com.mecaniQA.api.mapper.ItemPedidoMapper;
+import br.com.mecaniQA.api.Mappers.PedidoPecasMapper;
+import br.com.mecaniQA.api.Mappers.ItemPedidoMapper;
 import br.com.mecaniQA.api.model.PedidoPecas;
 import br.com.mecaniQA.api.model.ItemPedido;
 import br.com.mecaniQA.api.model.OrdemServico;
@@ -34,7 +34,6 @@ public class PedidoPecasController {
     @PostMapping
     public ResponseEntity<PedidoPecasDTO> criarPedidoPecas(@RequestBody PedidoPecasDTO dto) {
         try {
-            // Validar dados obrigatórios
             if (dto.getNumeroOrdemServico() == 0) {
                 return ResponseEntity.badRequest().build();
             }
@@ -43,22 +42,17 @@ public class PedidoPecasController {
                 dto.setStatus(StatusPedidoPecas.ORCANDO);
             }
 
-            // Buscar ordem de serviço
             OrdemServico ordemServico = ordemServicoRepository.buscarPorNumero(dto.getNumeroOrdemServico());
             if (ordemServico == null) {
                 return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
             }
 
-            // Converter DTO para Entity usando o Mapper
             PedidoPecas pedidoPecas = PedidoPecasMapper.toEntity(dto);
 
-            // Salvar no repositório
             PedidoPecas pedidoCriado = pedidoPecasRepository.cadastrar(pedidoPecas);
 
-            // Adicionar o pedido à ordem de serviço
             ordemServico.adicionarPedidoPecas(pedidoCriado);
 
-            // Converter para DTO e retornar
             PedidoPecasDTO dtoRetorno = PedidoPecasMapper.toDTO(pedidoCriado);
 
             return ResponseEntity.status(HttpStatus.CREATED).body(dtoRetorno);
@@ -69,24 +63,15 @@ public class PedidoPecasController {
         }
     }
 
-    /**
-     * US04 - Adicionar peças a um pedido existente
-     * POST /api/pedidoPecas/{numeroPedido}/itens
-     *
-     * COMO estoquista, EU QUERO adicionar novas peças e suas respectivas quantidades
-     * a um pedido já aberto PARA QUE a lista de materiais reflita exatamente a necessidade do reparo.
-     */
     @PostMapping("/{numeroPedido}/itens")
     public ResponseEntity<ItemPedidoDTO> adicionarPecasAoPedido(
             @PathVariable long numeroPedido,
             @RequestBody ItemPedidoDTO dto) {
         try {
-            // Validar dados
             if (dto.getIdPeca() == 0 || dto.getQuantidade() <= 0 || dto.getPrecoUnitario() < 0) {
                 return ResponseEntity.badRequest().build();
             }
 
-            // Buscar pedido e peça
             PedidoPecas pedidoPecas = pedidoPecasRepository.buscarPorNumero(numeroPedido);
             Pecas peca = pecasRepository.buscarPorCodigo(dto.getIdPeca());
 
@@ -94,22 +79,17 @@ public class PedidoPecasController {
                 return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
             }
 
-            // Verificar se o pedido está em um status que permite adição de itens
             if (pedidoPecas.getStatus() != StatusPedidoPecas.ORCANDO &&
                     pedidoPecas.getStatus() != StatusPedidoPecas.PENDENTE_PAGAMENTO) {
                 return ResponseEntity.status(HttpStatus.CONFLICT).build();
             }
 
-            // Converter DTO para Entity usando o Mapper
             ItemPedido itemPedido = ItemPedidoMapper.toEntity(dto);
 
-            // Salvar no repositório
             ItemPedido itemCriado = itemPedidoRepository.cadastrar(itemPedido);
 
-            // Adicionar o item ao pedido
             pedidoPecas.adicionarItem(itemCriado);
 
-            // Converter para DTO e retornar
             ItemPedidoDTO dtoRetorno = ItemPedidoMapper.toDTO(itemCriado);
 
             return ResponseEntity.status(HttpStatus.CREATED).body(dtoRetorno);
@@ -126,25 +106,21 @@ public class PedidoPecasController {
             @PathVariable long numeroPedido,
             @RequestBody StatusPedidoChangeDTO statusChangeDTO) {
         try {
-            // Validar input
             if (statusChangeDTO.getNovoStatus() == null) {
                 return ResponseEntity.badRequest().build();
             }
 
-            // Buscar pedido
             PedidoPecas pedidoPecas = pedidoPecasRepository.buscarPorNumero(numeroPedido);
             if (pedidoPecas == null) {
                 return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
             }
 
-            // Atualizar status
             PedidoPecas pedidoAtualizado = pedidoPecasRepository.atualizarStatus(numeroPedido, statusChangeDTO.getNovoStatus());
 
             if (pedidoAtualizado == null) {
                 return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
             }
 
-            // Converter para DTO e retornar
             PedidoPecasDTO dtoRetorno = PedidoPecasMapper.toDTO(pedidoAtualizado);
 
             return ResponseEntity.ok(dtoRetorno);
@@ -168,10 +144,7 @@ public class PedidoPecasController {
         }
     }
 
-    /**
-     * Buscar Pedido por número
-     * GET /api/pedidoPecas/{numeroPedido}
-     */
+
     @GetMapping("/{numeroPedido}")
     public ResponseEntity<PedidoPecasDTO> buscarPedido(@PathVariable long numeroPedido) {
         try {
